@@ -33,7 +33,7 @@ extension LiveKitKrispNoiseFilter: AudioCustomProcessingDelegate {
     public var audioProcessingName: String { kLiveKitKrispAudioProcessorName }
 
     // This will be invoked anytime sample rate changes, for example switching Speaker <-> AirPods.
-    public func audioProcessingInitialize(sampleRate sampleRateHz: Int, channels: Int) {
+    open func audioProcessingInitialize(sampleRate sampleRateHz: Int, channels: Int) {
         let isFirstInitialize = _state.mutate {
             let result = $0.isInitializedWithRate == nil
             $0.isInitializedWithRate = sampleRateHz
